@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PG Complaint Management System">
+    <title>PG Complaint Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header id="home" class="site-header">
+
+        <p class="eyebrow">College Full Stack Workshop</p>
+
+        <h1>PG Complaint Management</h1>
+
+        <p>Report, track and manage PG complaints easily.</p>
+
+    </header>
+
+
+    <nav class="site-nav" aria-label="Main navigation">
+
+        <a href="#home">Home</a>
+        <a href="#complaint">Submit Complaint</a>
+        <a href="#complaints">Complaints</a>
+
+    </nav>
+
+
+    <main class="page-shell">
+
+
+        <!-- Hero Section -->
+
+        <section class="hero panel" aria-labelledby="welcomeHeading">
+
+            <div>
+
+                <p class="eyebrow">One use case, all modules</p>
+
+                <h2 id="welcomeHeading">
+                    Easy Complaint Management for PG Residents
+                </h2>
+
+                <p>
+                    Residents can submit complaints about water,
+                    electricity, internet, maintenance and other PG issues.
+                </p>
+
+            </div>
+
+            <img src="pg.jpg" alt="PG accommodation">
+
+        </section>
+
+
+        <!-- Complaint Form -->
+
+        <section id="complaint" class="panel" aria-labelledby="complaintHeading">
+
+            <p class="eyebrow">HTML Form Controls</p>
+
+            <h2 id="complaintHeading">Submit a Complaint</h2>
+
+            <form id="complaintForm" class="complaint-form">
+
+
+                <div class="form-field">
+
+                    <label for="residentName">Resident Name</label>
+
+                    <input
+                        type="text"
+                        id="residentName"
+                        name="residentName"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-field">
+
+                    <label for="roomNumber">Room Number</label>
+
+                    <input
+                        type="text"
+                        id="roomNumber"
+                        name="roomNumber"
+                        placeholder="Enter room number"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-field">
+
+                    <label for="contact">Contact Number</label>
+
+                    <input
+                        type="tel"
+                        id="contact"
+                        name="contact"
+                        placeholder="Enter 10-digit contact number"
+                        maxlength="10"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-field">
+
+                    <label for="date">Complaint Date</label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-field">
+
+                    <label for="category">Complaint Category</label>
+
+                    <select
+                        id="category"
+                        name="category"
+                        required
+                    >
+
+                        <option value="">Select category</option>
+
+                        <option value="Water Supply">
+                            Water Supply
+                        </option>
+
+                        <option value="Electricity">
+                            Electricity
+                        </option>
+
+                        <option value="Internet">
+                            Internet
+                        </option>
+
+                        <option value="Maintenance">
+                            Maintenance
+                        </option>
+
+                        <option value="Housekeeping">
+                            Housekeeping
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-field">
+
+                    <label for="priority">Priority</label>
+
+                    <select
+                        id="priority"
+                        name="priority"
+                        required
+                    >
+
+                        <option value="">Select priority</option>
+
+                        <option value="High">High</option>
+
+                        <option value="Medium">Medium</option>
+
+                        <option value="Low">Low</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-field">
+
+                    <label for="description">
+                        Complaint Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Describe your complaint"
+                        rows="5"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        id="confirmation"
+                        required
+                    >
+
+                    I confirm that the complaint information is correct.
+
+                </label>
+
+
+                <button type="submit">
+                    Submit Complaint
+                </button>
+
+
+                <p id="formMessage" class="message"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- Complaint List -->
+
+        <section
+            id="complaints"
+            class="panel"
+            aria-labelledby="complaintsHeading"
+        >
+
+            <p class="eyebrow">JavaScript Dynamic Content</p>
+
+            <h2 id="complaintsHeading">Complaint List</h2>
+
+
+            <div class="form-field">
+
+                <label for="search">
+                    Search Complaints
+                </label>
+
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search by name, room, category or status"
+                >
+
+                <button
+                    type="button"
+                    id="clearSearchButton"
+                >
+                    Clear Search
+                </button>
+
+            </div>
+
+
+            <div id="complaintList"></div>
+
+        </section>
+
+
+        <!-- Project Information -->
+
+        <section
+            class="panel"
+            aria-labelledby="informationHeading"
+        >
+
+            <p class="eyebrow">Project Information</p>
+
+            <h2 id="informationHeading">
+                How the System Works
+            </h2>
+
+            <ul>
+
+                <li>
+                    Residents submit their complaints through the form.
+                </li>
+
+                <li>
+                    JavaScript validates the complaint information.
+                </li>
+
+                <li>
+                    Complaints are displayed dynamically.
+                </li>
+
+                <li>
+                    Users can search and delete complaints.
+                </li>
+
+                <li>
+                    Backend APIs will manage complaint data separately.
+                </li>
+
+                <li>
+                    SQL commands will manage database operations separately.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- Footer -->
+
+        <footer class="site-footer">
+
+            <p>
+                &copy; 2026 PG Complaint Management Project
+            </p>
+
+            <address>
+                PG Support Team
+            </address>
+
+        </footer>
+
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
